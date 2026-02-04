@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 45.8,
+      "left": 192,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 45.8,
+      "left": 144,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 120,
+      "left": 114.65,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 120,
+      "left": 133.85,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 120,
+      "left": 157.85,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 120,
+      "left": 181.85,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -9.4, "left": 268.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": 57.8, "left": 268.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay3", "top": 125, "left": 268.8, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -131.26,
+      "left": -297.37,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -21.2,
+      "left": -378.4,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:2", "r1:2", "green", [ "h0" ] ],
+    [ "esp:GND.1", "r2:2", "black", [ "h-19.05", "v76.8", "h182.4" ] ],
+    [ "esp:4", "r3:2", "green", [ "h14.44", "v38.4", "h67.2", "v-9.6" ] ],
+    [ "esp:GND.1", "r4:2", "black", [ "h-19.05", "v76.8", "h230.4" ] ],
+    [ "r2:1", "r1:1", "green", [ "h0" ] ],
+    [ "r4:1", "r3:1", "green", [ "h0" ] ],
+    [ "r3:1", "btn1:2.l", "green", [ "h-4.8", "v-28.8" ] ],
+    [ "r1:1", "btn2:2.l", "green", [ "h-9.6", "v-28.8" ] ],
+    [ "btn1:1.l", "esp:3V3", "green", [ "v-67.2", "h-211.2", "v48" ] ],
+    [ "relay1:VCC", "relay2:VCC", "red", [ "h-9.6", "v57.6" ] ],
+    [ "relay2:VCC", "relay3:VCC", "red", [ "h-9.6", "v67.2" ] ],
+    [ "esp:5V", "relay3:VCC", "red", [ "h-23.81", "v38.4", "h278.4", "v-96" ] ],
+    [ "esp:5V", "relay2:VCC", "red", [ "h-23.81", "v38.4", "h278.4", "v-163.2" ] ],
+    [ "esp:5V", "relay1:VCC", "red", [ "h-23.81", "v38.4", "h278.4", "v-230.4" ] ],
+    [ "relay1:GND", "relay2:GND", "black", [ "h-19.2", "v9.2" ] ],
+    [ "relay3:GND", "relay2:GND", "black", [ "h-19.2", "v-67.6" ] ],
+    [ "relay3:GND", "esp:GND.1", "black", [ "h-19.2", "v76.4", "h-268.8", "v-76.8" ] ],
+    [ "esp:16", "relay3:IN", "green", [ "h9.6", "v-124.8", "h129.64", "v153.8" ] ],
+    [ "esp:17", "relay2:IN", "green", [ "h19.2", "v-124.8", "h115.2", "v96" ] ],
+    [ "esp:18", "relay1:IN", "green", [ "h28.8", "v-115.2", "h96", "v38.4" ] ],
+    [ "btn2:1.l", "esp:3V3", "green", [ "h0", "v-67.2", "h-163.2", "v48" ] ],
+    [ "esp:3V3", "oled1:VCC", "green", [ "h-38.25", "v-172.8", "h-211.2" ] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-28.8", "h230.4", "v307.2" ] ],
+    [ "esp:21", "oled1:SDA", "orange", [ "h144", "v-240", "h-470.4" ] ],
+    [ "esp:22", "oled1:SCL", "gold", [ "h38.4", "v-220.8", "h-374.4" ] ],
+    [ "keypad1:R1", "esp:15", "green", [ "v19.2", "h393.6", "v-163.2" ] ],
+    [ "keypad1:R2", "esp:14", "green", [ "v28.8", "h258.8", "v-211.2" ] ],
+    [ "keypad1:R3", "esp:13", "green", [ "v38.4", "h230.1", "v-192" ] ],
+    [ "esp:12", "keypad1:R4", "green", [ "v0", "h-38.25", "v220.8", "h-211.2" ] ],
+    [ "esp:27", "keypad1:C1", "green", [ "h-47.85", "v249.6", "h-192" ] ],
+    [ "keypad1:C2", "esp:26", "green", [ "v67.2", "h172.8", "v-268.8" ] ],
+    [ "esp:25", "keypad1:C3", "green", [ "v0", "h-67.05", "v288", "h-153.6" ] ],
+    [ "keypad1:C4", "esp:33", "green", [ "v86.4", "h134.1", "v-307.2" ] ]
+  ],
+  "dependencies": {}
+}
